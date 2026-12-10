@@ -490,6 +490,7 @@ it("skips a complete empty source and still checkpoints the readable source", ()
     hasMore: true,
     nextOffset: 1,
   });
+  expect(work.check()).toContain(`${JSON.stringify(empty)} with offset 1`);
   observe("sessions_history", { sessionKey: empty, messages: [], offset: 1, hasMore: false });
   observe("sessions_history", {
     sessionKey: readable,
